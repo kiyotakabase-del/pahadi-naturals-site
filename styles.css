@@ -1,0 +1,664 @@
+:root {
+  --green: #264f3c;
+  --leaf: #6f8b4e;
+  --saffron: #d98b2b;
+  --chilli: #9c3328;
+  --cream: #fbf5e7;
+  --paper: #fffaf0;
+  --ink: #1d2a24;
+  --muted: #65736b;
+  --line: rgba(38, 79, 60, 0.18);
+  --shadow: 0 22px 60px rgba(29, 42, 36, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px clamp(18px, 4vw, 56px);
+  background: rgba(251, 245, 231, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 8px 20px rgba(29, 42, 36, 0.16);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.site-nav a:hover {
+  color: var(--green);
+}
+
+.login-trigger {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nav-toggle {
+  display: none;
+  min-width: 58px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  align-items: center;
+  padding: clamp(42px, 7vw, 90px) clamp(18px, 6vw, 80px);
+  background:
+    linear-gradient(90deg, rgba(20, 35, 28, 0.84), rgba(20, 35, 28, 0.42) 45%, rgba(20, 35, 28, 0.06)),
+    url("assets/pahadi-hero.png") center / cover no-repeat;
+  color: #fff;
+}
+
+.hero-copy {
+  max-width: 680px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--saffron);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.section h2,
+.promo-band h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 7rem;
+  line-height: 0.9;
+}
+
+.hero-text {
+  max-width: 580px;
+  margin: 26px 0 30px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(29, 42, 36, 0.18);
+}
+
+.btn.primary {
+  background: var(--saffron);
+  color: #21150b;
+}
+
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.section {
+  padding: clamp(52px, 8vw, 96px) clamp(18px, 6vw, 80px);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(280px, 1fr);
+  gap: clamp(26px, 5vw, 70px);
+  align-items: start;
+  background: var(--paper);
+}
+
+.section h2,
+.promo-band h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: 3.5rem;
+  line-height: 1.02;
+}
+
+.section-copy {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+
+.products-section {
+  background: #f2efe4;
+}
+
+.product-grid,
+.gallery-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.product-card,
+.inquiry-form {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 10px 28px rgba(29, 42, 36, 0.07);
+}
+
+.product-card {
+  min-height: 270px;
+  padding: 22px;
+}
+
+.product-icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 62px;
+  height: 34px;
+  margin-bottom: 22px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(217, 139, 43, 0.14);
+  color: var(--chilli);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.product-card h3 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.product-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.product-card strong {
+  color: var(--chilli);
+}
+
+.artwork-panel {
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading.compact {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.section-heading.compact h2 {
+  font-size: 2.625rem;
+}
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.artwork-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  min-height: 230px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.92);
+  box-shadow: 0 10px 28px rgba(29, 42, 36, 0.07);
+}
+
+.artwork-preview {
+  min-height: 194px;
+  border-radius: 8px;
+  border: 1px solid rgba(38, 79, 60, 0.14);
+  background-color: #e8d5b7;
+  background-size: cover;
+  background-position: center;
+}
+
+.artwork-card.kumaoni .artwork-preview {
+  background-image:
+    radial-gradient(circle at 25% 25%, #d98b2b 0 9%, transparent 10%),
+    radial-gradient(circle at 76% 26%, #6f8b4e 0 8%, transparent 9%),
+    linear-gradient(135deg, #fff1ca, #e4c58d 48%, #8f5b3d);
+}
+
+.artwork-card.aipan .artwork-preview {
+  background-image:
+    radial-gradient(circle at center, transparent 0 18%, #fffaf0 19% 22%, transparent 23%),
+    repeating-radial-gradient(circle at center, #fffaf0 0 2px, transparent 3px 20px),
+    linear-gradient(135deg, #9c3328, #c34f36);
+}
+
+.artwork-card.wood .artwork-preview {
+  background-image:
+    linear-gradient(90deg, rgba(38, 79, 60, 0.22) 0 2px, transparent 2px 28px),
+    linear-gradient(135deg, #8a5a34, #d3a163 50%, #5f3c24);
+}
+
+.artwork-card.premium .artwork-preview {
+  background-image:
+    linear-gradient(160deg, rgba(38, 79, 60, 0.85), rgba(111, 139, 78, 0.25)),
+    url("assets/pahadi-hero.png");
+}
+
+.artwork-card h3 {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.artwork-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.artwork-card strong {
+  color: var(--chilli);
+  font-size: 18px;
+}
+
+.promo-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(34px, 6vw, 60px) clamp(18px, 6vw, 80px);
+  background: var(--green);
+  color: #fff;
+}
+
+.promo-band .eyebrow {
+  color: #f2bd68;
+}
+
+.promo-band h2 {
+  max-width: 760px;
+  color: #fff;
+  font-size: 2.625rem;
+}
+
+.gallery-grid {
+  grid-template-columns: 1.2fr 0.9fr 0.9fr;
+}
+
+.gallery-item {
+  position: relative;
+  min-height: 360px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #ddd;
+  box-shadow: var(--shadow);
+}
+
+.gallery-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 250ms ease;
+}
+
+.gallery-item:hover::before {
+  transform: scale(1.04);
+}
+
+.gallery-item.spice::before {
+  background-image: linear-gradient(135deg, rgba(156, 51, 40, 0.85), rgba(217, 139, 43, 0.35)), url("assets/pahadi-hero.png");
+}
+
+.gallery-item.art::before {
+  background-image:
+    radial-gradient(circle at 28% 25%, #d98b2b 0 10%, transparent 11%),
+    radial-gradient(circle at 72% 70%, #6f8b4e 0 12%, transparent 13%),
+    linear-gradient(135deg, #fff2cf, #d7e7c9 48%, #b86d4b);
+}
+
+.gallery-item.village::before {
+  background-image: linear-gradient(145deg, rgba(38, 79, 60, 0.82), rgba(93, 125, 95, 0.35)), url("assets/pahadi-hero.png");
+  background-position: right center;
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  padding: 13px 14px;
+  border-radius: 6px;
+  background: rgba(255, 250, 240, 0.9);
+  color: var(--green);
+  font-weight: 800;
+}
+
+.contact-section {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 520px);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  background: #f2efe4;
+}
+
+.contact-details {
+  margin-top: 24px;
+  color: var(--green);
+}
+
+.inquiry-form {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--green);
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 13px 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px clamp(18px, 6vw, 80px);
+  background: #182820;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-modal.open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 31, 25, 0.68);
+}
+
+.login-window {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.login-window h2 {
+  margin: 0 0 22px;
+  color: var(--green);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1.05;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--green);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .product-grid,
+  .artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid,
+  .contact-section,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .brand {
+    max-width: calc(100% - 80px);
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .login-trigger {
+    width: 100%;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 760px;
+    background:
+      linear-gradient(180deg, rgba(20, 35, 28, 0.88), rgba(20, 35, 28, 0.55) 55%, rgba(20, 35, 28, 0.2)),
+      url("assets/pahadi-hero.png") center / cover no-repeat;
+  }
+
+  .hero h1 {
+    font-size: 4.25rem;
+  }
+
+  .hero-text {
+    font-size: 1.0625rem;
+  }
+
+  .section h2,
+  .promo-band h2 {
+    font-size: 2.25rem;
+  }
+
+  .product-grid,
+  .artwork-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artwork-card {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading.compact h2,
+  .login-window h2 {
+    font-size: 2rem;
+  }
+
+  .promo-band,
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gallery-item {
+    min-height: 260px;
+  }
+}
